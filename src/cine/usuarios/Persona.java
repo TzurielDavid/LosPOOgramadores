@@ -7,16 +7,16 @@ public class Persona implements Serializable{
     private String apellidoPaterno;
     private String apellidoMaterno;
     private String nickname;
-    private String contrasenia;
+    private String contrasena;
     private String correo;
     private String celular;
 
-    public Persona(String nombres, String apellidoPaterno, String apellidoMaterno, String nickname, String contrasenia, String correo, String celular) {
+    public Persona(String nombres, String apellidoPaterno, String apellidoMaterno, String nickname, String contrasena, String correo, String celular) {
         this.nombres = nombres;
         this.apellidoPaterno = apellidoPaterno;
         this.apellidoMaterno = apellidoMaterno;
         this.nickname = nickname;
-        this.contrasena = contrasenia;
+        this.contrasena = contrasena;
         this.correo = correo;
         this.celular = celular;
     }
