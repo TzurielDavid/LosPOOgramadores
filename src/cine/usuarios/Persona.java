@@ -27,7 +27,7 @@ public class Persona implements Serializable{
     public String getIniciales() {
         return nombre.charAt(0) + "" + apellidoPaterno.charAt(0) + "" + apellidoMaterno.charAt(0);
     }
-    public String getTipoCuenta(){
+    public String getTipoUsuario(){
         return "Persona";
     }
     public String getNombres() {
