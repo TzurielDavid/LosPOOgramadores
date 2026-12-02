@@ -1,16 +1,16 @@
-public class Administrador extends Persona{
+public class Administrador extends Empleado {
     private String tipoDeJornada;
-
-    public Administrador(String nombres, String apellidoPaterno, String apellidoMaterno, String nickname, String contrasena, String correo, 
-        String celular, String turno, String tipoDeJornada) {
+    
+    public Administrador(String nombres, String apellidoPaterno, String apellidoMaterno, String nickname,
+                         String contrasena, String correo, String celular, String turno, String tipoJornada) {
         super(nombres, apellidoPaterno, apellidoMaterno, nickname, contrasena, correo, celular, turno);
-        this.tipoDeJornada = tipoDeJornada;
+        this.tipoDeJornada = tipoJornada;
     }
-    public String getTipoDeJornada() {
+    public String getTipoJornada() {
         return tipoDeJornada;
     }
-    public void setTipoDeJornada(String tipoDeJornada) {
-        this.tipoDeJornada = tipoDeJornada;
+     public void setTipoJornada(String tipoJornada) {
+        this.tipoDeJornada = tipoJornada;
     }
     @Override
     public String getTipoUsuario() {
