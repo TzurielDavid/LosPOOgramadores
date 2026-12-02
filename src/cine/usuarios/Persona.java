@@ -28,7 +28,7 @@ public class Persona implements Serializable{
     public String getNombreCompleto() {
         return nombres + " " + apellidoPaterno + " " + apellidoMaterno;
     }
-    public String getValidarContrasena(String intento) {
+    public boolean getValidarContrasena(String intento) {
         return contrasena.equals(intento);
     }
     public void setContrasena(String contrasena) {
