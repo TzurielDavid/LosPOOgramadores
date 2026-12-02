@@ -1,6 +1,8 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import cine.cartelera.GestorCartelera;
+import cine.cartelera.Pelicula;
 
 public class MenuBoletos {
 
@@ -11,15 +13,19 @@ public class MenuBoletos {
     public static final String VERDE = "\u001B[32m";
     public static final String ROJO = "\u001B[31m";
 
+    // atributos de la clase MenuBoletos
+    // atributo privado de tipo GestorCartelera
     private GestorCartelera gestorCartelera;
+    // atributo privado de tipo double
     private double precioBoleto;
 
-    // Constructor con dependencias del sistema
+    // Constructor MenuBoletos con parametro de tipo GestorCartelera
     public MenuBoletos(GestorCartelera gestorCartelera) {
         this.gestorCartelera = gestorCartelera;
         this.precioBoleto = 75.0;
     }
-//obtener metodos y clases para obtener la informacion de la cartelera y el precio del boleto, ademas de realizar la compra de boletos
+
+    // obtener metodos y clases para obtener la informacion de la cartelera y el precio del boleto
     public GestorCartelera getGestorCartelera() {
         return gestorCartelera;
     }
@@ -35,19 +41,22 @@ public class MenuBoletos {
     public void setPrecioBoleto(double precioBoleto) {
         this.precioBoleto = precioBoleto;
     }
-//verifica si esta vacio, si no lo esta, muestra las peliculas disponibles y permite al cliente seleccionar una pelicula para comprar boletos
+
+    // verifica si esta vacio, si no lo esta, muestra las peliculas disponibles y permite al cliente seleccionar una pelicula para comprar boletos
     public void realizarCompra(Scanner scanner, Cliente clienteActual) {
         if (gestorCartelera == null) {
             System.out.println("No hay gestor de cartelera disponible.");
             return;
         }
-// Obtiene la lista de peliculas programadas desde el gestor de cartelera
+
+        // Obtiene la lista de peliculas programadas desde el gestor de cartelera
         List<Pelicula> peliculasProgramadas = gestorCartelera.listarPeliculasProgramadas();
 
         // Ciclo principal para elegir pelicula/funcion o regresar al menu del cliente
         do {
             System.out.println("\n" + TEXTO_AMARILLO + "=== COMPRA DE BOLETOS ===" + RESET);
-            System.out.println("Cliente: " + clienteActual.getNombre());
+            String nombreCliente = (clienteActual != null) ? clienteActual.getNombreCompleto() : "Invitado";
+            System.out.println("Cliente: " + nombreCliente);
 
             if (peliculasProgramadas.isEmpty()) {
                 System.out.println("No hay funciones disponibles.");
@@ -71,7 +80,7 @@ public class MenuBoletos {
                 int seleccion = Integer.parseInt(entrada);
                 if (seleccion >= 1 && seleccion <= peliculasProgramadas.size()) {
                     Pelicula peliculaElegida = peliculasProgramadas.get(seleccion - 1);
-                    procesarAsientosYPago(scanner, peliculaElegida, clienteActual);
+                    procesarAsientosYPago(scanner, peliculaElegida, nombreCliente);
                     return;
                 } else {
                     System.out.println("Numero fuera de rango.");
@@ -83,7 +92,7 @@ public class MenuBoletos {
         } while (true);
     }
 
-    private void procesarAsientosYPago(Scanner scanner, Pelicula pelicula, Cliente clienteActual) {
+    private void procesarAsientosYPago(Scanner scanner, Pelicula pelicula, String nombreCliente) {
         String[][] asientos = crearMatrizAsientosBase();
         List<String> asientosElegidos = new ArrayList<>();
         mostrarMapaAsientos(asientos, asientosElegidos);
@@ -142,14 +151,15 @@ public class MenuBoletos {
         String claveOrden = "BOL-" + System.currentTimeMillis() % 10000;
         System.out.println("\n" + TEXTO_MORADO_OSCURO + "=== COMPRA EXITOSA ===" + RESET);
         System.out.println("Clave de compra: " + claveOrden);
-        System.out.println("Cliente: " + clienteActual.getNombre());
+        System.out.println("Cliente: " + nombreCliente);
         System.out.println("Pelicula: " + pelicula.getTitulo());
         System.out.println("Asientos: " + asientosElegidos);
         System.out.println("Total pagado: $" + total);
         System.out.println("\nPresiona ENTER para volver al menu del cliente...");
         scanner.nextLine();
     }
-// matrices de asientos
+
+    // matrices de asientos
     private String[][] crearMatrizAsientosBase() {
         String[][] asientos = new String[][]{
             {"A7", "A6", "A5", "A4", "A3", "A2", "A1"},
@@ -158,12 +168,13 @@ public class MenuBoletos {
             {"D9", "D8", "D7", "D6", "D5", "D4", "D3", "D2", "D1"},
             {"E9", "E8", "E7", "E6", "E5", "E4", "E3", "E2", "E1"}
         };
-        //colocar algunos asientos ya ocupados para mostrar el funcionamiento
+        // colocar algunos asientos ya ocupados para mostrar el funcionamiento
         asientos[0][5] = "X"; // A2 ocupado por defecto
         asientos[1][4] = "X"; // B5 ocupado por defecto
         return asientos;
     }
-//crear metodo booleano que recorra la matriz para que si esta ocupado marque con una X 
+
+    // crear metodo booleano que recorra la matriz para que si esta ocupado marque con una X
     private boolean ocuparAsientoSiDisponible(String[][] asientos, String codigo) {
         for (int f = 0; f < asientos.length; f++) {
             for (int c = 0; c < asientos[f].length; c++) {
@@ -189,11 +200,11 @@ public class MenuBoletos {
         System.out.println("  TEXTO = Disponible   " + VERDE + "[VERDE] = Seleccionado" + RESET + "   " + ROJO + "[X] = Ocupado" + RESET);
         System.out.println("=========================================================================");
     }
-    //cambia de color al ser seleccionado y si ya esta ocupado lo marca en rojo
 
+    // cambia de color al ser seleccionado y si ya esta ocupado lo marca en rojo
     private String formatearLista(String[] fila, List<String> seleccionados) {
         StringBuilder sb = new StringBuilder();
-        //crea un ciclo que reimprime los asientos dependiendo del numero de boletos seleccionados
+        // crea un ciclo que reimprime los asientos dependiendo del numero de boletos seleccionados
         for (int i = 0; i < fila.length; i++) {
             String estado = fila[i];
             if (estado.equals("X")) {
@@ -237,7 +248,8 @@ public class MenuBoletos {
         }
         return false;
     }
-//----------CREACION DE HILOS PARA EL PROCESO DE PAGO, SIMULANDO UN CARGADO DE PAGOS CON BARRA DE PROGRESO-----------   
+
+    // ----------CREACION DE HILOS PARA EL PROCESO DE PAGO, SIMULANDO UN CARGADO DE PAGOS CON BARRA DE PROGRESO-----------
     private void simularPagoConHilos() {
         Thread hiloCargo = new Thread(() -> {
             try {
