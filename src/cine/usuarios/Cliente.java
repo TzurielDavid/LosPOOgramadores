@@ -1,5 +1,3 @@
-package cine;
-
 public class Cliente extends Persona{
     private int edad;
     private String numeroDeTarjeta;
