@@ -1,5 +1,3 @@
-package cine;
-
 public class Administrador extends Persona{
     private String tipoDeJornada;
 
