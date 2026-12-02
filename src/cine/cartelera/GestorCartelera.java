@@ -8,10 +8,12 @@ public class GestorCartelera {
 
     private ArrayList<Pelicula> peliculas;
     private ArrayList<Funcion> funciones;
+    private ArchivoCartelera archivo;
 
     public GestorCartelera() {
-        peliculas = new ArrayList<Pelicula>();
-        funciones = new ArrayList<Funcion>();
+        archivo = new ArchivoCartelera();
+        peliculas = archivo.cargarPeliculas();
+        funciones = archivo.cargarFunciones(peliculas);
     }
 
     public boolean registrarPelicula(Pelicula pelicula) {
@@ -26,6 +28,12 @@ public class GestorCartelera {
         }
 
         peliculas.add(pelicula);
+
+        if (!archivo.guardarPeliculas(peliculas)) {
+            peliculas.remove(pelicula);
+            return false;
+        }
+
         return true;
     }
 
@@ -88,6 +96,12 @@ public class GestorCartelera {
         }
 
         funciones.add(nuevaFuncion);
+
+        if (!archivo.guardarFunciones(funciones)) {
+            funciones.remove(nuevaFuncion);
+            return false;
+        }
+
         return true;
     }
 
