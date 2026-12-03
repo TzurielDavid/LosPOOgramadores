@@ -22,8 +22,7 @@ public class Administrador extends Empleado {
      * @param turno turno del administrador
      * @param tipoJornada tipo de administrador
      */
-    public Administrador(String nombres, String apellidoPaterno, String apellidoMaterno, String nickname,
-                         String contrasena, String correo, String celular, String turno, String tipoJornada) {
+    public Administrador(String nombres, String apellidoPaterno, String apellidoMaterno, String nickname, String contrasena, String correo, String celular, String turno, String tipoJornada) {
         super(nombres, apellidoPaterno, apellidoMaterno, nickname, contrasena, correo, celular, turno);
         this.tipoDeJornada = tipoJornada;
     }
