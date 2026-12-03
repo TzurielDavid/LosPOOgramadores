@@ -7,9 +7,8 @@ package cine.usuarios;
  */
 public class Administrador extends Empleado {
 
-    /** Tipo de administrador.
+    /** Tipo de administrador. */
     private String tipoDeJornada;
-
     /**
      * Metodo constructor que crea un Administrador
      *
@@ -36,7 +35,6 @@ public class Administrador extends Empleado {
     public String getTipoJornada() {
         return tipoDeJornada;
     }
-
     /**
      * Cambia el tipo de jornada del administrador.
      *
@@ -45,7 +43,6 @@ public class Administrador extends Empleado {
     public void setTipoJornada(String tipoJornada) {
         this.tipoDeJornada = tipoJornada;
     }
-
     /**
      * Devuelve el tipo de usuario.
      *
