@@ -1,3 +1,4 @@
+package cine.usuarios;
 /**
  * Empleado que administra el sistema: da de alta peliculas y funciones y registra cuentas de
  * empleados. Agrega el tipo de jornada a los datos de la clase Empleado.
