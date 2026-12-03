@@ -138,7 +138,7 @@ public class SistemaCine {
         // el resultado se muestra durante 5 segundos
         try {
             Thread.sleep(5000);
-        } catch (InterruptedException ex) {
+        } catch (InterruptedException e) {
             ex.printStackTrace();
         }
     }
@@ -201,7 +201,7 @@ public class SistemaCine {
                 try {
                     double precio = Double.parseDouble(linea.substring(ultimaComa + 1).trim());
                     catalogo.add(new PrecioProducto(producto, tamano, precio));
-                } catch (NumberFormatException errorDeFormato) {
+                } catch (NumberFormatException e) {
                     System.err.println("Linea de precios ignorada: " + linea);
                 }
             }
@@ -234,7 +234,7 @@ public class SistemaCine {
                     return numero;
                 }
                 System.out.println("El numero debe estar entre " + minimo + " y " + maximo + ".");
-            } catch (NumberFormatException errorDeFormato) {
+            } catch (NumberFormatException e) {
                 // excepcion cuando el usuario escribe texto en lugar de un numero
                 System.out.println("Entrada no valida. Escribe un numero entero.");
             }
