@@ -10,16 +10,15 @@ public class MenuCliente {
     public static final String TEXTO_AZUL = "\u001B[34m";
     public static final String TEXTO_AMARILLO = "\u001B[33m";
     public static final String TEXTO_NARANJA = "\u001B[38;5;208m";
-    public static final String TEXTO_MORADO_OSCURO = "\u001B[38;5;54m";
     public static final String TEXTO_ROJO = "\u001B[31m";
 
-    // Atributos de donde menu cliente va a ir, private para evitar errores
+    // Atributos privados de las clases con las que colabora MenuCliente
     private CarteleraDisponible carteleraDisponible;
     private GestorCartelera gestorCartelera;
     private MenuBoletos menuBoletos;
     private MenuDulceria menuDulceria;
 
-    // Constructor que recibe los atributos y clases
+    // Constructor que recibe las dependencias del sistema
     public MenuCliente(GestorCartelera gestorCartelera, MenuBoletos menuBoletos,
                        MenuDulceria menuDulceria) {
         this.carteleraDisponible = new CarteleraDisponible();
@@ -28,9 +27,32 @@ public class MenuCliente {
         this.menuDulceria = menuDulceria;
     }
 
-    // metodo mostrar que recibe un scanner y el cliente actual, para mostrar el menu del cliente
+    public GestorCartelera getGestorCartelera() {
+        return gestorCartelera;
+    }
+
+    public void setGestorCartelera(GestorCartelera gestorCartelera) {
+        this.gestorCartelera = gestorCartelera;
+    }
+
+    public MenuBoletos getMenuBoletos() {
+        return menuBoletos;
+    }
+
+    public void setMenuBoletos(MenuBoletos menuBoletos) {
+        this.menuBoletos = menuBoletos;
+    }
+
+    public MenuDulceria getMenuDulceria() {
+        return menuDulceria;
+    }
+
+    public void setMenuDulceria(MenuDulceria menuDulceria) {
+        this.menuDulceria = menuDulceria;
+    }
+
+    // Metodo mostrar que recibe el Scanner y el cliente que inicio sesion
     public void mostrar(Scanner scanner, Cliente clienteActual) {
-        // Variable para almacenar la opcion elegida por el usuario, inicia en 0 para no recibir un valor erroneo
         int opcion = 0;
 
         // Ciclo principal del menu del cliente
@@ -40,19 +62,21 @@ public class MenuCliente {
             System.out.println("1. " + TEXTO_AZUL + "Ver funciones programadas" + RESET);
             System.out.println("2. " + TEXTO_AMARILLO + "Comprar boletos" + RESET);
             System.out.println("3. " + TEXTO_NARANJA + "Comprar en dulceria" + RESET);
-            System.out.println("4. " + TEXTO_MORADO_OSCURO + "Revisar notificaciones" + RESET);
-            System.out.println("5. Cerrar sesion");
+            System.out.println("4. Cerrar sesion");
             System.out.println("0. " + TEXTO_ROJO + "Salir" + RESET);
 
-            // Cada una de las opciones accedera a las clases correspondientes
             try {
                 opcion = scanner.nextInt();
+                // Limpia el salto de linea pendiente para que nextLine() en los submenus no falle
                 scanner.nextLine();
 
                 switch (opcion) {
                     case 1:
-                        // llama al metodo mostrar de la clase CarteleraDisponible, pasando el scanner y el gestorCartelera
-                        carteleraDisponible.mostrar(scanner, gestorCartelera);
+                        if (carteleraDisponible != null) {
+                            carteleraDisponible.mostrar(scanner, gestorCartelera);
+                        } else {
+                            System.out.println("Cartelera no disponible.");
+                        }
                         break;
                     case 2:
                         if (menuBoletos != null) {
@@ -69,10 +93,7 @@ public class MenuCliente {
                         }
                         break;
                     case 4:
-                        System.out.println("Revisar notificaciones");
-                        break;
-                    case 5:
-                        // Regresa al primer menu, cerrando la sesion y saliendo del menu del cliente
+                        // Regresa al menu inicial cerrando la sesion actual
                         System.out.println("Cerrando sesion...");
                         return;
                     case 0:
@@ -84,10 +105,9 @@ public class MenuCliente {
                         break;
                 }
             } catch (InputMismatchException errorDeTipo) {
-                // Excepcion de tipo InputMismatch, cuando el usuario escribe letras en lugar de un numero
+                // Excepcion cuando el usuario ingresa un tipo de dato no esperado por teclado
                 System.out.println("Entrada no valida. Por favor ingresa un numero.");
                 scanner.nextLine();
-                // se reescribe el valor de opcion a -1 para que el bucle continue y no se cierre el programa
                 opcion = -1;
             }
         } while (opcion != 0);
