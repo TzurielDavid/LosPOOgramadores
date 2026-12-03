@@ -104,7 +104,7 @@ public class MenuCliente {
                         System.out.println("Opcion invalida. Intenta de nuevo.");
                         break;
                 }
-            } catch (InputMismatchException errorDeTipo) {
+            } catch (InputMismatchException e) {
                 // Excepcion cuando el usuario ingresa un tipo de dato no esperado por teclado
                 System.out.println("Entrada no valida. Por favor ingresa un numero.");
                 scanner.nextLine();
