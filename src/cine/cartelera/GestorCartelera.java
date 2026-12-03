@@ -135,4 +135,9 @@ public class GestorCartelera {
     public List<Funcion> listarFuncionesProgramadas() {
         return new ArrayList<Funcion>(funciones);
     }
+
+    public boolean guardarCambiosFunciones() {
+        return archivo.guardarFunciones(funciones);
+    }
+
 }
